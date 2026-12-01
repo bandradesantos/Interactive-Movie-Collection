@@ -1,0 +1,510 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Bianca Santos's Interactive Movie Collection</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+      }
+
+      header {
+        background-color: #8f4f63;
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+
+      header h1 {
+        margin: 0;
+      }
+
+      nav {
+        margin-top: 10px;
+      }
+
+      nav a {
+        color: white;
+        margin: 10px;
+        text-decoration: none;
+      }
+
+      main {
+        margin: 20px;
+      }
+
+      .movie-section {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .movie-section img {
+        width: 200px;
+        height: auto;
+        object-fit: cover;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      table,
+      th,
+      td {
+        border: 1px solid black;
+      }
+
+      th {
+        background-color: lightpink;
+      }
+
+      th,
+      td {
+        padding: 10px;
+        text-align: center;
+      }
+
+      input {
+        width: 400px;
+        padding: 7px;
+        margin-top: 5px;
+        margin-bottom: 10px;
+        background-color: #f5dddd;
+      }
+
+      button {
+        padding: 10px 20px;
+        background-color: lightpink;
+      }
+
+      input[type="button"],
+      input[type="submit"] {
+        width: auto;
+        padding: 10px 20px;
+        background-color: lightpink;
+        cursor: pointer;
+      }
+
+      .posters {
+        text-align: center;
+        margin-top: 30px;
+      }
+
+      .posters img {
+        margin: 10px;
+        object-fit: cover;
+      }
+
+      .interactive {
+        text-align: center;
+        margin-top: 30px;
+      }
+
+      #outputDiv {
+        margin-top: 20px;
+        font-size: 20px;
+        font-style: italic;
+        text-align: center;
+        color: #8f4f63;
+        min-height: 30px;
+      }
+
+      footer {
+        background-color: #8f4f63;
+        color: white;
+        text-align: center;
+        padding: 10px;
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Bianca Santos's Interactive Movie Collection</h1>
+
+      
+
+<nav>
+  <a href="team6_biancasantos_project3.html">Bianca - Movies</a>
+  <a href="team6_noemiandreica_project3.html">Noemi - Books</a>
+  <a href="team6_ryandates_project3.html">Ryan - Steam Games</a>
+</nav>
+
+
+    </header>
+
+    <main>
+      <!-- Original Movie Collection Table -->
+
+      <section>
+        <h2 id="movies">Movie Collection</h2>
+
+        <div class="movie-section">
+          <div>
+            <img id="jsImage" src="movies.jpg" alt="Movie Theater" />
+            <p>
+              <button onclick="changePictureSize()">Change Picture Size</button>
+            </p>
+          </div>
+
+          <table>
+            <tr>
+              <th>Movie Title</th>
+              <th>Genre</th>
+              <th>Year</th>
+              <th>Rating</th>
+            </tr>
+
+            <tr>
+              <td>How to Train Your Dragon</td>
+              <td>Fantasy/Adventure</td>
+              <td>2010</td>
+              <td>10/10</td>
+            </tr>
+
+            <tr>
+              <td>Tangled</td>
+              <td>Animation/Fantasy</td>
+              <td>2010</td>
+              <td>9/10</td>
+            </tr>
+
+            <tr>
+              <td>Coraline</td>
+              <td>Fantasy/Horror</td>
+              <td>2009</td>
+              <td>9/10</td>
+            </tr>
+
+            <tr>
+              <td>Rise of the Guardians</td>
+              <td>Animation/Adventure</td>
+              <td>2012</td>
+              <td>9/10</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- Example 1: Hover to Resize Images -->
+
+      <section class="posters">
+        <h2>My Favorite Movie Posters</h2>
+
+        <p>Move your mouse over the posters to make them bigger!</p>
+
+        <img
+          src="movie1.jpg"
+          alt="How to Train Your Dragon"
+          height="200"
+          width="150"
+          onmouseover="
+            this.height = 290;
+            this.width = 220;
+          "
+          onmouseout="
+            this.height = 200;
+            this.width = 150;
+          "
+        />
+
+        <img
+          src="movie2.jpg"
+          alt="Tangled"
+          height="200"
+          width="150"
+          onmouseover="
+            this.height = 290;
+            this.width = 220;
+          "
+          onmouseout="
+            this.height = 200;
+            this.width = 150;
+          "
+        />
+
+        <img
+          src="movie3.jpg"
+          alt="Coraline"
+          height="200"
+          width="150"
+          onmouseover="
+            this.height = 290;
+            this.width = 220;
+          "
+          onmouseout="
+            this.height = 200;
+            this.width = 150;
+          "
+        />
+
+        <img
+          src="movie4.jpg"
+          alt="Rise of the Guardians"
+          height="200"
+          width="150"
+          onmouseover="
+            this.height = 290;
+            this.width = 220;
+          "
+          onmouseout="
+            this.height = 200;
+            this.width = 150;
+          "
+        />
+      </section>
+
+      <!-- Part 2C: Random Movie Poster -->
+      <section class="interactive">
+        <h2>Random Movie Poster</h2>
+
+        <p>Click the button to discover a random movie!</p>
+
+        <img
+          id="randomMovie"
+          src="movie1.jpg"
+          width="150"
+          alt="Random Movie Poster"
+        />
+
+        <p>
+          <button onclick="showRandomMovie()">Random Movie</button>
+        </p>
+      </section>
+
+      <!-- Example 3: Show and Hide Image -->
+
+      <section class="interactive">
+        <h2>Mystery Movie Character</h2>
+
+        <p>Click Show Image to reveal the character!</p>
+
+        <img
+          id="mysteryImg"
+          src="Question.png"
+          alt="Mystery Image"
+          height="150"
+          width="150"
+        />
+
+        <p>
+          <input
+            type="button"
+            value="Show Image"
+            onclick="
+              document.getElementById('mysteryImg').src = 'Toothless.png'
+            "
+          />
+
+          <input
+            type="button"
+            value="Hide Image"
+            onclick="document.getElementById('mysteryImg').src = 'Question.png'"
+          />
+        </p>
+      </section>
+
+      <!-- Example 4: Alert Popup -->
+
+      <section class="interactive">
+        <h2>Contact Information</h2>
+
+        <p>
+          <input
+            type="button"
+            value="Contact Information"
+            onclick="
+              alert(
+                'Welcome to Bianca Santos Movie Collection! Contact Bianca for more information about this collection.',
+              )
+            "
+          />
+        </p>
+      </section>
+
+      <!-- Example 5: Three Buttons Using innerHTML -->
+
+      <section class="interactive">
+        <h2>Fun Movie Facts</h2>
+
+        <p>Click the buttons to learn fun facts about my movies!</p>
+
+        <input
+          type="button"
+          value="What type of dragon is Toothless?"
+          onclick="
+            document.getElementById('outputDiv').innerHTML =
+              'Toothless is a Night Fury dragon!'
+          "
+        />
+
+        <input
+          type="button"
+          value="What is special about Rapunzel's hair?"
+          onclick="
+            document.getElementById('outputDiv').innerHTML =
+              'Rapunzel has magical golden hair!'
+          "
+        />
+
+        <input
+          type="button"
+          value="What does Coraline discover?"
+          onclick="
+            document.getElementById('outputDiv').innerHTML =
+              'Coraline finds a secret door to another world!'
+          "
+        />
+      </section>
+
+      <!-- Example 6: Hover to Display Text -->
+
+      <section class="interactive">
+        <h2>Meet Toothless!</h2>
+
+        <p>Hover over Toothless to learn about him!</p>
+
+        <img
+          src="Toothless.png"
+          alt="Toothless"
+          height="180"
+          width="180"
+          onmouseover="
+            document.getElementById('outputDiv').innerHTML =
+              'Toothless is the best friend of Hiccup in How to Train Your Dragon!'
+          "
+          onmouseout="document.getElementById('outputDiv').innerHTML = ''"
+        />
+        <div id="outputDiv">Welcome to my Movie Collection!</div>
+      </section>
+
+      <!-- Original Add Movie Form -->
+
+      <!-- Part 2B: Dynamic Form and Calculations -->
+      <section>
+        <h2 id="add">Add New Movie</h2>
+
+        <form>
+          <label>Movie Title:</label><br />
+          <input type="text" id="movieTitle" /><br />
+
+          <label>Genre:</label><br />
+          <input type="text" id="genre" /><br />
+
+          <label>Favorite Character:</label><br />
+          <input type="text" id="character" /><br />
+
+          <label>Release Year:</label><br />
+          <input type="number" id="year" /><br />
+
+          <label>Rating (1-10):</label><br />
+          <input type="number" id="rating" /><br />
+
+          <label>Times Watched:</label><br />
+          <input type="number" id="timesWatched" /><br />
+
+          <button type="button" onclick="calculateMovie()">Calculate</button>
+        </form>
+
+        <div id="movieResult"></div>
+      </section>
+
+      <!-- Part 2D: Conditional Logic -->
+      <section class="interactive">
+        <h2>Movie Number Game</h2>
+
+        <p>Enter a number to get a movie recommendation!</p>
+
+        <input type="number" id="movieNumber" step="1" />
+
+        <p>
+          <button onclick="checkMovieNumber()">Check Number</button>
+        </p>
+
+        <div id="numberResult"></div>
+      </section>
+    </main>
+
+    <footer>&copy; 2026 Bianca Santos. All Rights Reserved.</footer>
+    <script>
+      function changePictureSize() {
+        var img = document.getElementById("jsImage");
+
+        // Generate a random size between 50px and 400px
+        var randomSize = Math.floor(Math.random() * 351) + 50;
+
+        img.style.width = randomSize + "px";
+      }
+      function showRandomMovie() {
+        var randomNumber = Math.floor(Math.random() * 4) + 1;
+
+        document.getElementById("randomMovie").src =
+          "movie" + randomNumber + ".jpg";
+      }
+
+      function calculateMovie() {
+        var title = document.getElementById("movieTitle").value;
+        var genre = document.getElementById("genre").value;
+        var character = document.getElementById("character").value;
+
+        var year = Number(document.getElementById("year").value);
+        var rating = Number(document.getElementById("rating").value);
+        var timesWatched = Number(
+          document.getElementById("timesWatched").value,
+        );
+
+        // Calculation 1: Movie age
+        var movieAge = new Date().getFullYear() - year;
+
+        // Calculation 2: Total rating points
+        var totalPoints = rating * timesWatched;
+
+        document.getElementById("movieResult").innerHTML =
+          "<h3>Movie Information</h3>" +
+          "Movie Title: " +
+          title +
+          "<br>" +
+          "Genre: " +
+          genre +
+          "<br>" +
+          "Favorite Character: " +
+          character +
+          "<br>" +
+          "Movie Age: " +
+          movieAge +
+          " years<br>" +
+          "Rating: " +
+          rating +
+          "/10<br>" +
+          "Times Watched: " +
+          timesWatched +
+          "<br>" +
+          "Total Rating Points: " +
+          totalPoints;
+      }
+
+      function checkMovieNumber() {
+        var input = document.getElementById("movieNumber").value;
+        var num = Number(input);
+
+        if (input === "" || !Number.isInteger(num)) {
+          document.getElementById("numberResult").innerHTML =
+            "Please enter a whole number!";
+        } else if (num % 3 === 0) {
+          document.getElementById("numberResult").innerHTML =
+            "Special Movie Night! You picked a multiple of 3!";
+        } else if (num % 2 === 0) {
+          document.getElementById("numberResult").innerHTML =
+            "You picked an even number! Watch an adventure movie!";
+        } else {
+          document.getElementById("numberResult").innerHTML =
+            "You picked an odd number! Watch a fantasy movie!";
+        }
+      }
+    </script>
+  </body>
+</html>
